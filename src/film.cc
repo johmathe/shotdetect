@@ -484,7 +484,7 @@ int film::process() {
 
         /* Push new RBG frame into list front */
         AVFrame* pTempFrame = avcodec_alloc_frame();
-        avpicture_alloc((AVPicture*) pTempFrame, PIX_FMT_RGB24, width, height);
+        if (avpicture_alloc((AVPicture*) pTempFrame, PIX_FMT_RGB24, width, height) < 0) return -1;
         av_picture_copy((AVPicture*) pTempFrame, (AVPicture *)pFrameRGB,
                         PIX_FMT_RGB24, width, height);
         pFramesRGB.push_back(pTempFrame);
