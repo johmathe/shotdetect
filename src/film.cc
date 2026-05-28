@@ -600,6 +600,7 @@ void film::process_audio() {
 
   while (len > 0) {
     this->audio_buf = avcodec_alloc_frame();
+    if (audio_buf == NULL) break;
     // (short *) av_fast_realloc (this->audio_buf, &samples_size, FFMAX
     // (packet.size, AVCODEC_MAX_AUDIO_FRAME_SIZE));
     data_size = samples_size;
